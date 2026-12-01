@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Base Aurora · Expedición a los números enteros</title>
+<style>
+:root{--navy:#10263e;--blue:#226b91;--cyan:#67d3e6;--ice:#eaf7fb;--white:#fff;--gold:#ffcc65;--ink:#19344b;--green:#2d9872;--red:#cf5a62}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:linear-gradient(145deg,#d9f3fa,#edf4ff 50%,#dce8f8);color:var(--ink)}
+.hero{background:linear-gradient(125deg,#0d2138,#164e70 65%,#2582a0);color:white;padding:28px 18px 36px;position:relative;overflow:hidden}
+.hero:after{content:"❄ ✦ ❄ ✧ ❄";position:absolute;right:5%;top:10%;font-size:clamp(25px,5vw,60px);opacity:.2;letter-spacing:15px}
+.wrap{max-width:1050px;margin:auto}.brand{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:#b9eefa;font-weight:800}.hero h1{font-size:clamp(1.7rem,4vw,3rem);margin:.35em 0 .2em;line-height:1.08}.hero p{max-width:650px;color:#d9f2fb;font-size:1.05rem}
+main{max-width:1050px;margin:-18px auto 40px;padding:0 14px;position:relative}
+.panel{background:white;border-radius:20px;box-shadow:0 12px 35px #163a5520;padding:22px;margin:18px 0}
+.identity{display:grid;grid-template-columns:1.3fr 1.3fr 1fr;gap:12px}.identity label{font-size:.85rem;font-weight:700}.identity input{display:block;width:100%;margin-top:6px;border:1px solid #c8dce8;border-radius:10px;padding:12px;font-size:1rem}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}.progressbox{flex:1;min-width:220px}.progress{height:12px;background:#e4eff5;border-radius:99px;overflow:hidden;margin-top:8px}.progress div{height:100%;width:0;background:linear-gradient(90deg,#2c94b6,#53d1c0);transition:width .3s}
+.scorepill{background:#e8f7f6;color:#14675f;padding:9px 14px;border-radius:999px;font-weight:800}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.nav button{border:0;background:#e7f2f8;color:#23455b;padding:10px 13px;border-radius:12px;font-weight:750;cursor:pointer}.nav button.active{background:#1b668b;color:white}
+.section{display:none}.section.active{display:block}.missionhead{display:flex;align-items:center;gap:12px;margin-bottom:12px}.missionicon{font-size:2.2rem;background:#e7f7fb;padding:12px;border-radius:16px}.missionhead h2{margin:0}.missionhead small{color:#607b8b}
+.question{border:1px solid #e1edf3;border-radius:16px;padding:16px;margin:14px 0;background:#fbfdff}.question p{font-weight:700;margin:0 0 10px}.options{display:grid;gap:8px}.options label{display:flex;gap:9px;align-items:center;border:1px solid #d6e5ec;padding:10px;border-radius:11px;cursor:pointer}.options label:hover{background:#eef9fc}.options input{accent-color:#197a9f}
+.feedback{font-size:.9rem;font-weight:700;margin-top:8px;min-height:20px}.feedback.ok{color:#25815f}.feedback.no{color:#bb5055}
+button.primary{background:#176d91;color:white;border:0;border-radius:12px;padding:12px 17px;font-weight:800;cursor:pointer}.buttonrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.primary:disabled{opacity:.45;cursor:not-allowed}.note{background:#fff8e6;border-left:4px solid var(--gold);padding:12px 14px;border-radius:10px}.summarygrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stat{background:#eef8fc;border-radius:14px;padding:16px;text-align:center}.stat strong{font-size:1.6rem;display:block;color:#176d91}.hint{color:#5d7788;font-size:.92rem}.footer{text-align:center;color:#5e7a8a;font-size:.8rem;margin:20px}
+@media(max-width:650px){.identity{grid-template-columns:1fr}.summarygrid{grid-template-columns:1fr 1fr}.panel{padding:16px}.hero{padding:23px 15px 32px}}
+@media print{body{background:white}.hero,main{max-width:none}.panel{box-shadow:none;border:1px solid #d9e8ef}.nav,.buttonrow,.question,.identity,.topbar,#studentpanel,.footer{display:none!important}.section{display:none!important}#report{display:block!important}.hero{background:#123a58!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}.reportdecor{font-size:30px}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap"><div class="brand">Misión científica · 1.º ESO</div><h1>BASE AURORA<br>Expedición a los números enteros</h1><p>Una tormenta polar ha alterado los sistemas de la estación. Supera las pruebas matemáticas para restablecer la energía, controlar la temperatura y completar la misión.</p></div></header>
+<main>
+<section class="panel" id="studentpanel"><h2>👩‍🚀 Identificación de la tripulación</h2><div class="identity">
+<label>Nombre<input id="name" placeholder="Tu nombre" autocomplete="given-name"></label>
+<label>Apellidos<input id="surname" placeholder="Tus apellidos" autocomplete="family-name"></label>
+<label>Curso<input id="course" value="1.º ESO"></label></div>
+<p class="hint">Introduce tus datos antes de empezar. Tu progreso se guardará en este dispositivo mientras realizas la actividad.</p></section>
+<section class="panel topbar"><div class="progressbox"><strong>Progreso de la misión</strong><div class="progress"><div id="bar"></div></div><small id="progressText">0 de 7 misiones completadas</small></div><div class="scorepill">⭐ <span id="score">0.0</span>/10</div><div style="width:100%"><button class="primary" onclick="downloadPDF()">📄 Descargar informe PDF</button> <span id="pdfmsg" class="hint"></span></div></section>
+<div class="nav" id="nav"></div>
+<div id="sections"></div>
+<section class="panel section" id="report"><div class="reportdecor">❄️ 🧭 🌌</div><h2>Informe de misión · Base Aurora</h2><div id="reportContent"></div><p class="hint">Este informe incluye el resultado, el progreso por bloques y la valoración final. Pulsa el botón para descargarlo como PDF.</p><div class="buttonrow"><button class="primary" onclick="downloadPDF()">📄 Descargar informe PDF</button></div></section>
+<div class="footer">Base Aurora · Situación de aprendizaje de Matemáticas · 1.º ESO</div>
+</main>
+<script>
+const missions=[
+{title:"1 · Código polar",icon:"🧊",desc:"Comprende qué representan los números positivos, negativos y el cero.",qs:[
+{q:"En el termómetro exterior marca −8 °C. ¿Qué significa el signo negativo?",opts:["Está 8 grados por encima de cero","Está 8 grados por debajo de cero","La temperatura es cero"],a:1,exp:"Un número negativo representa una cantidad por debajo del punto de referencia."},
+{q:"El ascensor está en el nivel −2. ¿Dónde se encuentra?",opts:["Dos plantas por encima de la planta baja","En la planta baja","Dos plantas bajo la planta baja"],a:2,exp:"−2 indica dos niveles por debajo del nivel 0."},
+{q:"Ordena de menor a mayor: −4, 3, 0, −1",opts:["−4, −1, 0, 3","3, 0, −1, −4","−1, −4, 0, 3"],a:0,exp:"En la recta numérica, los negativos más alejados del cero son menores."},
+{q:"¿Cuál es el opuesto de −7?",opts:["7","−7","0"],a:0,exp:"El opuesto tiene el mismo valor absoluto y el signo contrario: op(−7) = 7."},
+{q:"¿Cuál es el valor absoluto de −12?",opts:["−12","12","0"],a:1,exp:"|−12| = 12: el valor absoluto es la distancia al cero y nunca es negativo."}]},
+{title:"2 · Suministros",icon:"➕",desc:"Suma y resta enteros para controlar las reservas.",qs:[
+{q:"La temperatura sube de −6 °C a −1 °C. ¿Cuánto ha aumentado?",opts:["−5","5","7"],a:1,exp:"−1 − (−6) = 5 grados."},
+{q:"Calcula: −9 + 4",opts:["−13","−5","5"],a:1,exp:"Desde −9 avanzamos 4 unidades: llegamos a −5."},
+{q:"Calcula: 7 − 12",opts:["19","−5","5"],a:1,exp:"7 − 12 = −5."},
+{q:"Calcula: −8 − (−3)",opts:["−11","−5","5"],a:1,exp:"Restar un negativo equivale a sumar su opuesto: −8 + 3 = −5."},
+{q:"Calcula: −6 + 10 − 9 + 2",opts:["−3","3","−27"],a:0,exp:"Positivos: 10 + 2 = 12; negativos: −6 − 9 = −15; 12 − 15 = −3."}]},
+{title:"3 · Motor de emergencia",icon:"⚡",desc:"Multiplica y divide con signos para recuperar energía.",qs:[
+{q:"Calcula: (−4) · 6",opts:["24","−24","−10"],a:1,exp:"Negativo por positivo da negativo; 4 · 6 = 24."},
+{q:"Calcula: (−35) : (−5)",opts:["−7","7","−30"],a:1,exp:"Negativo entre negativo da positivo: 35 : 5 = 7."},
+{q:"¿Qué signo tendrá el producto de tres números negativos?",opts:["Positivo","Negativo","Cero siempre"],a:1,exp:"Con un número impar de factores negativos, el resultado es negativo."},
+{q:"Calcula: 48 : (−6)",opts:["8","−8","−42"],a:1,exp:"Positivo entre negativo da negativo: 48 : 6 = 8, luego −8."},
+{q:"Calcula: (−2) · (−5) · (−3)",opts:["30","−30","−10"],a:1,exp:"(−2) · (−5) = 10; 10 · (−3) = −30."}]},
+{title:"4 · Panel de control",icon:"🧮",desc:"Resuelve operaciones combinadas respetando la prioridad.",qs:[
+{q:"Calcula: 5 − 3 · (−2)",opts:["−1","11","4"],a:1,exp:"Primero 3 · (−2) = −6; después 5 − (−6) = 11."},
+{q:"Calcula: (−12 + 5) · 2",opts:["−14","14","−7"],a:0,exp:"Paréntesis: −7; multiplicamos por 2: −14."},
+{q:"Calcula: 18 : (−3) + 4",opts:["−2","−10","10"],a:0,exp:"Primero 18 : (−3) = −6; después −6 + 4 = −2."},
+{q:"Calcula: −20 : 4 − 3 · (−2)",opts:["1","−11","16"],a:0,exp:"Primero divisiones y productos: −20 : 4 = −5 y 3 · (−2) = −6; después −5 − (−6) = 1."},
+{q:"Calcula: 7 + (−3) · (4 − 9)",opts:["22","−20","−8"],a:0,exp:"Paréntesis: 4 − 9 = −5; producto: (−3) · (−5) = 15; suma: 7 + 15 = 22."}]},
+{title:"5 · Reactor de potencias",icon:"🔋",desc:"Las potencias de enteros permiten calcular cargas acumuladas.",qs:[
+{q:"Calcula: (−3)²",opts:["−9","9","−6"],a:1,exp:"(−3)² = (−3) · (−3) = 9."},
+{q:"Calcula: −2³",opts:["−8","8","−6"],a:0,exp:"Sin paréntesis, el signo menos queda fuera: −(2 · 2 · 2) = −8."},
+{q:"¿Cuál es el valor de (−2)⁴?",opts:["−16","16","−8"],a:1,exp:"Exponente par: cuatro factores negativos dan un resultado positivo."},
+{q:"Calcula: (−1)⁷",opts:["1","−1","−7"],a:1,exp:"Base negativa con exponente impar: el resultado es negativo, (−1)⁷ = −1."},
+{q:"Calcula: (−5)² − 3²",opts:["16","−34","34"],a:0,exp:"(−5)² = 25 y 3² = 9; 25 − 9 = 16."}]},
+{title:"6 · Supervivencia polar",icon:"🧭",desc:"Aplica los enteros a situaciones reales de la expedición.",qs:[
+{q:"Un dron está a 120 m sobre el nivel del mar y desciende 175 m. ¿A qué altura queda?",opts:["−55 m","55 m","295 m"],a:0,exp:"120 − 175 = −55 m: queda 55 m bajo el nivel del mar."},
+{q:"La base registra −4 °C al amanecer. Cada hora sube 3 °C durante 5 horas. ¿Temperatura final?",opts:["11 °C","−19 °C","−1 °C"],a:0,exp:"−4 + 3 · 5 = −4 + 15 = 11 °C."},
+{q:"El equipo pierde 6 puntos de energía durante 4 turnos consecutivos. Representa el cambio total.",opts:["−24 puntos","24 puntos","−10 puntos"],a:0,exp:"−6 · 4 = −24 puntos."},
+{q:"Una cueva submarina está a −35 m y la cima de un acantilado a 48 m. ¿Cuántos metros de diferencia hay entre ambas?",opts:["13 m","83 m","−83 m"],a:1,exp:"48 − (−35) = 48 + 35 = 83 m."},
+{q:"La cuenta de suministros tiene 150 € y se hacen 4 pagos de 60 €. ¿Cuál es el saldo final?",opts:["−90 €","90 €","−390 €"],a:0,exp:"150 − 4 · 60 = 150 − 240 = −90 €: la cuenta queda en números rojos."}]},
+{title:"7 · Núcleo de la estación",icon:"🛰️",desc:"Operaciones combinadas con sumas, restas, productos, divisiones y potencias, con paréntesis y corchetes.",qs:[
+{q:"Calcula: 3 · [5 − (−2)] − 4",opts:["17","5","9"],a:0,exp:"Paréntesis y corchete: 5 − (−2) = 7; producto: 3 · 7 = 21; resta: 21 − 4 = 17."},
+{q:"Calcula: [(−2)³ + 4] : (−2)",opts:["2","−2","6"],a:0,exp:"Potencia: (−2)³ = −8; corchete: −8 + 4 = −4; división: (−4) : (−2) = 2."},
+{q:"Calcula: −12 : [3 − (−1)] + (−3)²",opts:["6","−12","0"],a:0,exp:"Corchete: 3 + 1 = 4; potencia: (−3)² = 9; división: −12 : 4 = −3; suma: −3 + 9 = 6."},
+{q:"Calcula: 2 · [(−5) + 3 · (4 − 6)] − (−10)",opts:["−12","−32","18"],a:0,exp:"Paréntesis: 4 − 6 = −2; dentro del corchete: −5 + 3 · (−2) = −5 − 6 = −11; producto: 2 · (−11) = −22; −22 − (−10) = −12."},
+{q:"Calcula: [4² − (−2)⁴] · (−7) + 15 : (−5)",opts:["−3","3","−227"],a:0,exp:"Potencias: 4² = 16 y (−2)⁴ = 16; corchete: 16 − 16 = 0; 0 · (−7) = 0; 15 : (−5) = −3; total: 0 + (−3) = −3."}]}
+];
+
+const KEY='baseAuroraEnteros1ESO_v2';
+const TOTAL=missions.reduce((s,m)=>s+m.qs.length,0);
+const $=id=>document.getElementById(id);
+const nav=$('nav'),sections=$('sections');
+let completed={};
+
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+/* Construcción de la interfaz */
+missions.forEach((m,i)=>{
+  const b=document.createElement('button');b.textContent=m.title;b.onclick=()=>show(i);nav.appendChild(b);
+  const s=document.createElement('section');s.className='panel section';s.id='mission'+i;
+  const questions=m.qs.map((q,j)=>{
+    const qid=i+'-'+j;
+    const order=shuffle(q.opts.map((_,k)=>k)); // el valor del radio es el índice original
+    return `<div class="question"><p>${j+1}. ${q.q}</p><div class="options">${order.map(k=>`<label><input type="radio" name="${qid}" value="${k}"> ${q.opts[k]}</label>`).join('')}</div><div class="feedback" id="f${qid}"></div></div>`;
+  }).join('');
+  const last=i===missions.length-1;
+  s.innerHTML=`<div class="missionhead"><div class="missionicon">${m.icon}</div><div><h2>${m.title}</h2><small>${m.desc}</small></div></div><div class="note">🚀 Cada respuesta correcta aporta puntos. Puedes revisar las explicaciones tras contestar.</div>${questions}<div class="buttonrow"><button class="primary" onclick="checkMission(${i})">Comprobar misión</button><button class="primary" onclick="${last?'showReport()':'show('+(i+1)+')'}">${last?'Ver informe 📄':'Siguiente misión ➜'}</button></div>`;
+  sections.appendChild(s);
+});
+const rb=document.createElement('button');rb.textContent='📄 Informe';rb.onclick=showReport;nav.appendChild(rb);
+
+function setActiveNav(k){nav.querySelectorAll('button').forEach((b,n)=>b.classList.toggle('active',n===k))}
+
+function show(i){
+  document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));
+  $('mission'+i).classList.add('active');
+  setActiveNav(i);
+  window.scrollTo({top:nav.offsetTop-10,behavior:'smooth'});
+}
+
+function gradeMission(i){
+  let correct=0;
+  missions[i].qs.forEach((q,j)=>{
+    const el=document.querySelector(`input[name="${i}-${j}"]:checked`),f=$(`f${i}-${j}`);
+    if(el&&Number(el.value)===q.a){correct++;f.className='feedback ok';f.textContent='✓ Correcto. '+q.exp}
+    else{f.className='feedback no';f.textContent='✗ '+q.exp}
+  });
+  return correct;
+}
+
+function checkMission(i){
+  if(!$('name').value.trim()||!$('surname').value.trim()){alert('Completa tu nombre y apellidos antes de comprobar.');return}
+  const unanswered=missions[i].qs.some((q,j)=>!document.querySelector(`input[name="${i}-${j}"]:checked`));
+  if(unanswered){alert('Responde a todas las preguntas de la misión antes de comprobarla.');return}
+  completed[i]=gradeMission(i);
+  update();save();
+}
+
+function totalCorrect(){return missions.reduce((s,m,i)=>s+(completed[i]||0),0)}
+
+function update(){
+  const n=Object.keys(completed).length;
+  $('bar').style.width=(n/missions.length*100)+'%';
+  $('progressText').textContent=`${n} de ${missions.length} misiones completadas`+(n===missions.length?' · ¡Informe disponible!':'');
+  $('score').textContent=(totalCorrect()/TOTAL*10).toFixed(1);
+}
+
+/* Calcula qué falta realmente. Las misiones con todas las preguntas respondidas
+   se corrigen automáticamente, aunque no se haya pulsado «Comprobar misión». */
+function listJoin(a){return a.length<2?a.join(''):a.slice(0,-1).join(', ')+' y '+a[a.length-1]}
+function pendingList(){
+  const p=[];
+  if(!$('name').value.trim())p.push('escribir tu nombre');
+  if(!$('surname').value.trim())p.push('escribir tus apellidos');
+  missions.forEach((m,i)=>{
+    const unans=m.qs.map((q,j)=>j).filter(j=>!document.querySelector(`input[name="${i}-${j}"]:checked`));
+    if(unans.length){
+      p.push('la misión «'+m.title+'»: '+(unans.length===m.qs.length?'responder todas las preguntas':'responder la'+(unans.length>1?'s':'')+' pregunta'+(unans.length>1?'s':'')+' '+listJoin(unans.map(j=>j+1))));
+    }else{
+      completed[i]=gradeMission(i);
+    }
+  });
+  update();save();
+  return p;
+}
+function blockMessage(p){
+  return p.length===1?'Solo falta '+p[0]+'.':'Faltan estas cosas:\n'+p.map(x=>'• '+x).join('\n');
+}
+
+function showReport(){
+  const p=pendingList();
+  if(p.length){alert(blockMessage(p));return}
+  renderReport();
+}
+
+function renderReport(){
+  const name=esc($('name').value.trim()),sur=esc($('surname').value.trim()),course=esc($('course').value.trim());
+  const correct=totalCorrect(),grade=correct/TOTAL*10;
+  const val=grade>=9?'¡Excelente trabajo! Dominas los enteros y has completado la misión con gran precisión.':grade>=7?'¡Buen trabajo! Has demostrado una buena comprensión. Repasa los errores para afianzar.':grade>=5?'Misión completada. Sigue practicando los bloques con más dificultad.':'La base necesita refuerzos. Revisa las explicaciones y vuelve a intentarlo.';
+  $('reportContent').innerHTML=`<h3>${name} ${sur}</h3><p><strong>Curso:</strong> ${course} · <strong>Fecha:</strong> ${new Date().toLocaleDateString('es-ES')}</p><div class="summarygrid"><div class="stat"><strong>${grade.toFixed(1)}/10</strong>Nota final</div><div class="stat"><strong>${correct}/${TOTAL}</strong>Respuestas correctas</div><div class="stat"><strong>100%</strong>Misiones revisadas</div></div><h3>Resultados por misión</h3><ul>${missions.map((m,i)=>`<li>${m.title}: <strong>${completed[i]||0}/${m.qs.length}</strong></li>`).join('')}</ul><p><strong>Valoración:</strong> ${val}</p>`;
+  document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));
+  $('report').classList.add('active');
+  setActiveNav(missions.length);
+  window.scrollTo({top:nav.offsetTop-10,behavior:'smooth'});
+}
+
+/* Generador de PDF propio (sin librerías): funciona sin conexión y desde cualquier vista */
+function pdfText(s){
+  return String(s).replace(/\u2212/g,'-').replace(/[\u2013\u2014]/g,'-').replace(/[\u2018\u2019]/g,"'").replace(/[\u201C\u201D]/g,'"').replace(/[^\x20-\x7E\xA1-\xFF]/g,'');
+}
+function pdfEsc(s){return pdfText(s).replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)')}
+function wrapText(s,size,maxW){
+  const maxChars=Math.floor(maxW/(size*0.5)),words=pdfText(s).split(' '),lines=[];let cur='';
+  words.forEach(w=>{if((cur+' '+w).trim().length>maxChars){lines.push(cur);cur=w}else cur=(cur+' '+w).trim()});
+  if(cur)lines.push(cur);return lines;
+}
+function buildPDF(){
+  const W=595,H=842,navy='0.07 0.22 0.35',ink='0.10 0.20 0.29',light='0.93 0.97 0.99',teal='0.09 0.43 0.57',white='1 1 1',grey='0.40 0.50 0.58';
+  let c='';
+  const rect=(x,y,w,h,rgb)=>{c+=`${rgb} rg ${x} ${y} ${w} ${h} re f\n`};
+  const text=(t,x,y,size,font,rgb)=>{c+=`BT /${font} ${size} Tf ${rgb} rg ${x} ${y} Td (${pdfEsc(t)}) Tj ET\n`};
+  const name=($('name').value.trim()+' '+$('surname').value.trim()).trim(),course=$('course').value.trim();
+  const correct=totalCorrect(),grade=correct/TOTAL*10;
+  const val=grade>=9?'¡Excelente trabajo! Dominas los enteros y has completado la misión con gran precisión.':grade>=7?'¡Buen trabajo! Has demostrado una buena comprensión. Repasa los errores para afianzar.':grade>=5?'Misión completada. Sigue practicando los bloques con más dificultad.':'La base necesita refuerzos. Revisa las explicaciones y vuelve a intentarlo.';
+  // Cabecera
+  rect(0,H-130,W,130,navy);
+  text('BASE AURORA',40,H-62,28,'F2',white);
+  text('Informe de misión · Números enteros',40,H-88,14,'F1','0.72 0.93 0.98');
+  text('Expedición matemática · 1.º ESO',40,H-108,11,'F1','0.72 0.93 0.98');
+  // Alumno
+  text(name,40,H-175,20,'F2',ink);
+  text('Curso: '+course+'   ·   Fecha: '+new Date().toLocaleDateString('es-ES'),40,H-196,11,'F1',grey);
+  // Estadísticas
+  const stats=[[grade.toFixed(1)+'/10','Nota final'],[correct+'/'+TOTAL,'Respuestas correctas'],['100%','Misiones revisadas']];
+  stats.forEach((s,k)=>{const x=40+k*175;rect(x,H-285,165,70,light);text(s[0],x+14,H-250,22,'F2',teal);text(s[1],x+14,H-272,10,'F1',ink)});
+  // Resultados por misión
+  text('Resultados por misión',40,H-325,14,'F2',ink);
+  missions.forEach((m,i)=>{
+    const y=H-352-i*30,n=completed[i]||0,t=m.qs.length;
+    text(m.title,40,y,11,'F1',ink);
+    rect(260,y-3,200,10,'0.89 0.94 0.96');rect(260,y-3,200*n/t,10,teal);
+    text(n+'/'+t,475,y,11,'F2',ink);
+  });
+  // Valoración
+  const vy=H-352-missions.length*30-20;
+  text('Valoración',40,vy,14,'F2',ink);
+  wrapText(val,11,515).forEach((l,k)=>text(l,40,vy-22-k*16,11,'F1',ink));
+  text('Informe generado desde la actividad interactiva · La ciencia sigue explorando',40,40,9,'F1',grey);
+
+  let out='%PDF-1.4\n';const offs=[];
+  const add=(n,body)=>{offs[n]=out.length;out+=`${n} 0 obj\n${body}\nendobj\n`};
+  add(1,'<< /Type /Catalog /Pages 2 0 R >>');
+  add(2,'<< /Type /Pages /Kids [3 0 R] /Count 1 >>');
+  add(3,`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >>`);
+  add(4,`<< /Length ${c.length} >>\nstream\n${c}\nendstream`);
+  add(5,'<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
+  add(6,'<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+  const xr=out.length;
+  out+='xref\n0 7\n0000000000 65535 f \n';
+  for(let n=1;n<=6;n++)out+=String(offs[n]).padStart(10,'0')+' 00000 n \n';
+  out+=`trailer\n<< /Size 7 /Root 1 0 R >>\nstartxref\n${xr}\n%%EOF`;
+  const bytes=new Uint8Array(out.length);
+  for(let k=0;k<out.length;k++)bytes[k]=out.charCodeAt(k)&255;
+  return bytes;
+}
+
+function downloadPDF(){
+  const msg=$('pdfmsg');msg.textContent='';
+  const p=pendingList();
+  if(p.length){alert(blockMessage(p));return}
+  const blob=new Blob([buildPDF()],{type:'application/pdf'});
+  const url=URL.createObjectURL(blob);
+  const fname='Informe_Base_Aurora_'+pdfText($('name').value.trim()+'_'+$('surname').value.trim()).replace(/\s+/g,'_')+'.pdf';
+  const a=document.createElement('a');a.href=url;a.download=fname;document.body.appendChild(a);a.click();a.remove();
+  msg.innerHTML='PDF generado. Si no se ha descargado, <a href="'+url+'" download="'+esc(fname)+'" target="_blank" rel="noopener">pulsa aquí</a>.';
+}
+
+/* Guardado local del progreso */
+function save(){
+  try{
+    const sel={};
+    document.querySelectorAll('input[type=radio]:checked').forEach(r=>sel[r.name]=r.value);
+    localStorage.setItem(KEY,JSON.stringify({name:$('name').value,surname:$('surname').value,course:$('course').value,sel,completed}));
+  }catch(e){}
+}
+function load(){
+  try{
+    const d=JSON.parse(localStorage.getItem(KEY)||'null');
+    if(!d)return;
+    $('name').value=d.name||'';$('surname').value=d.surname||'';if(d.course)$('course').value=d.course;
+    Object.entries(d.sel||{}).forEach(([n,v])=>{const r=document.querySelector(`input[name="${n}"][value="${v}"]`);if(r)r.checked=true});
+    Object.keys(d.completed||{}).forEach(k=>{const i=Number(k);if(missions[i]&&missions[i].qs.every((q,j)=>document.querySelector(`input[name="${i}-${j}"]:checked`))){completed[i]=gradeMission(i)}});
+    update();
+  }catch(e){}
+}
+document.addEventListener('change',save);
+['name','surname','course'].forEach(id=>$(id).addEventListener('input',save));
+
+load();
+show(0);
+</script>
+</body>
+</html>
